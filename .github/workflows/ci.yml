@@ -60,6 +60,13 @@ jobs:
           $env:GRADLE_USER_HOME = Join-Path $env:GITHUB_WORKSPACE '.local/gradle-home'
           & ./android/gradlew.bat -p android :app:testReleaseUnitTest -Ptarget-platform=android-arm64 --no-daemon
           if ($LASTEXITCODE -ne 0) { throw 'Android unit tests failed.' }
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: wenxi-baidu-fast
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
+
       - name: Build Windows from source
         if: matrix.target != 'android'
         run: |
